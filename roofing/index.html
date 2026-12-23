@@ -436,14 +436,39 @@
       outline-offset: 2px;
     }
 
+    .mobile-nav {
+      display: none;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 0 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      margin-top: 14px;
+    }
+    .mobile-nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .mobile-nav a.is-active {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     @media (max-width: 980px) {
       .nav-links { display: none; }
+      .mobile-nav { display: flex; }
       .cards-grid, .process-grid, .reviews-grid, .contact-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
+      .container { width: calc(100% - 32px); }
+      .header-inner { flex-wrap: wrap; gap: 12px; }
+      .brand-name { font-size: 21px; }
       .form-2col { grid-template-columns: 1fr; }
       .header-inner .btn-rust { padding: 10px 14px; font-size: 13px; }
+      .hero-wrap { min-height: 540px; }
     }
   </style>
 </head>
@@ -474,7 +499,16 @@
           <a href="contact.html" data-keep-qs>Contact</a>
         </nav>
 
-        <a class="btn-rust" href="#contact">Book a Roof Inspection <span aria-hidden="true">→</span></a>
+        <a class="btn-rust" href="contact.html" data-keep-qs>Book a Roof Inspection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="container">
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="index.html" data-keep-qs class="is-active">Home</a>
+          <a href="services.html" data-keep-qs>Services</a>
+          <a href="our-work.html" data-keep-qs>Our Work</a>
+          <a href="about.html" data-keep-qs>About</a>
+          <a href="contact.html" data-keep-qs>Contact</a>
+        </nav>
       </div>
     </header>
 
