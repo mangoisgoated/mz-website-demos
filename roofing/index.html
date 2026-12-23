@@ -467,11 +467,11 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary">
-          <a href="#top" class="is-active">Home</a>
-          <a href="#services">Services <span aria-hidden="true" style="font-size:11px;">⌄</span></a>
-          <a href="#process">Our Work</a>
-          <a href="#reviews">About</a>
-          <a href="#contact">Contact</a>
+          <a href="index.html" data-keep-qs class="is-active">Home</a>
+          <a href="services.html" data-keep-qs>Services</a>
+          <a href="our-work.html" data-keep-qs>Our Work</a>
+          <a href="about.html" data-keep-qs>About</a>
+          <a href="contact.html" data-keep-qs>Contact</a>
         </nav>
 
         <a class="btn-rust" href="#contact">Book a Roof Inspection <span aria-hidden="true">→</span></a>
@@ -682,6 +682,16 @@
         return "Thank you, " + customerName + "! On a live site, this sends your inspection request straight to " + company.email + " so " + company.shortName + " can confirm your time.";
       }
     );
+    (function () {
+      var qs = window.location.search;
+      if (!qs) return;
+      document.querySelectorAll("a[data-keep-qs]").forEach(function (a) {
+        var href = a.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) return;
+        var parts = href.split("#");
+        a.setAttribute("href", parts[0] + qs + (parts[1] ? "#" + parts[1] : ""));
+      });
+    })();
   </script>
 </body>
 </html>
